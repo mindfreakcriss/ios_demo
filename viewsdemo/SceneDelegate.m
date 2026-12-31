@@ -26,7 +26,7 @@
     UIWindowScene *windowScene = (UIWindowScene *)scene;
     self.window = [[UIWindow alloc] initWithWindowScene:windowScene];
     //设置背景颜色
-    self.window.backgroundColor = [UIColor yellowColor];
+    self.window.backgroundColor = [UIColor whiteColor];
 
     //设置根视图控制器
     ViewController *vc = [[ViewController alloc] init];

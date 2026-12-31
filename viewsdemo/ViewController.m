@@ -40,11 +40,25 @@
 //    [self.view addSubview:myView];
     
     //【编写界面的第二种方法】
-    CGFloat width = [UIScreen mainScreen].bounds.size.width;//拿到屏幕宽度
-    UIView *myView = [[ UIView alloc] initWithFrame:CGRectMake(0,100, width, 200)];
-    myView.backgroundColor = [UIColor redColor];
-    myView.alpha = 0.5;
-    [self.view addSubview:myView];
+//    CGFloat width = [UIScreen mainScreen].bounds.size.width;//拿到屏幕宽度
+//    UIView *myView = [[ UIView alloc] initWithFrame:CGRectMake(0,100, width, 200)];
+//    myView.backgroundColor = [UIColor redColor];
+//    myView.alpha = 0.5;
+//    [self.view addSubview:myView];
+    
+    //显示label
+    UILabel *label = [ [UILabel alloc] initWithFrame:CGRectMake(200, 100, 150, 50)];
+    label.backgroundColor = [UIColor yellowColor];
+    label.text = @"我是字符串";
+    label.textAlignment = NSTextAlignmentCenter; //对齐方式，可以跳过去看具体的值
+    label.textColor = [UIColor purpleColor];
+    label.font = [UIFont systemFontOfSize:14];
+    [self.view addSubview:label];
+    
+    //UILabel文字计算高度
+//    NSString *str = @"这是一句话可以很长。。。。。。";
+//    CGSize strSize = [str boundingRectWithSize:CGSizeMake(ScreenWidth, 500) options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:[UIFont systemFontOfSize:14]} context:nil].size;
+    
 }
 
 //视图的跳转 模态视图，导航控制器-->
