@@ -60,13 +60,20 @@
 //    CGSize strSize = [str boundingRectWithSize:CGSizeMake(ScreenWidth, 500) options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:[UIFont systemFontOfSize:14]} context:nil].size;
     
     //UIbutton
-    UIButton *btn = [ [UIButton alloc] initWithFrame:CGRectMake(100, 100, 60, 60)];
-    btn.backgroundColor = [UIColor greenColor];
-    [btn setTitle:@"登陆" forState:UIControlStateNormal];
-    [btn setTitle:@"已点击" forState:UIControlStateHighlighted];
-    //添加点击事件
-    [btn addTarget:self action:@selector(btnClick:) forControlEvents:UIControlEventTouchUpInside];
-    [self.view addSubview:btn];
+//    UIButton *btn = [ [UIButton alloc] initWithFrame:CGRectMake(100, 100, 60, 60)];
+//    btn.backgroundColor = [UIColor greenColor];
+//    [btn setTitle:@"登陆" forState:UIControlStateNormal];
+//    [btn setTitle:@"已点击" forState:UIControlStateHighlighted];
+//    //添加点击事件
+//    [btn addTarget:self action:@selector(btnClick:) forControlEvents:UIControlEventTouchUpInside];
+//    [self.view addSubview:btn];
+    
+    //UIImage
+    UIImageView *imageView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"image.png"]];
+    imageView.frame = CGRectMake(50, 50, 150, 100); //这样会失真
+    imageView.backgroundColor = [UIColor yellowColor];
+    imageView.contentMode = UIViewContentModeScaleAspectFit; //自适应，图片内容属性
+    [self.view addSubview:imageView];
     
 }
 
