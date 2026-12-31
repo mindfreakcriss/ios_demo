@@ -22,26 +22,6 @@
     return YES;
 }
 
-- (void)applicationWillResignActive:(UIApplication *)application {
-    //应用程序即将进入非活跃状态，在此期间，应用程序不接受消息或者事件，比如电话来了，锁屏了。支持后台运行
-    NSLog(@"UIApplication对象即将进入非活跃状态");
-}
-
-- (void) applicationDidEnterBackground:(UIApplication *)application {
-    //应用程序进入后台运行时调用，如果你的应用程序支持后台运行，音乐播放器
-    NSLog(@"UIApplication对象进入后台");
-}
-
-- (void) applicationWillEnterForeground:(UIApplication *)application {
-    // 应用程序进入前台时运行
-    NSLog(@"应用程序进入前台");
-}
-
-- (void) applicationDidBecomeActive:(UIApplication *)application {
-    // 当应用程序进入活跃状态运行
-    NSLog(@"应用程序进入活跃");
-}
-
 - (void) applicationWillTerminate:(UIApplication *)application {
     //程序退出时需要调用
     NSLog(@"应用程序退出");
