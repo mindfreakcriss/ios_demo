@@ -63,13 +63,13 @@
 //    CGSize strSize = [str boundingRectWithSize:CGSizeMake(ScreenWidth, 500) options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:[UIFont systemFontOfSize:14]} context:nil].size;
     
     //UIbutton
-//    UIButton *btn = [ [UIButton alloc] initWithFrame:CGRectMake(100, 100, 60, 60)];
-//    btn.backgroundColor = [UIColor greenColor];
-//    [btn setTitle:@"登陆" forState:UIControlStateNormal];
-//    [btn setTitle:@"已点击" forState:UIControlStateHighlighted];
-//    //添加点击事件
-//    [btn addTarget:self action:@selector(btnClick:) forControlEvents:UIControlEventTouchUpInside];
-//    [self.view addSubview:btn];
+    UIButton *btn = [ [UIButton alloc] initWithFrame:CGRectMake(100, 100, 60, 60)];
+    btn.backgroundColor = [UIColor greenColor];
+    [btn setTitle:@"登陆" forState:UIControlStateNormal];
+    //[btn setTitle:@"已点击" forState:UIControlStateHighlighted];
+    //添加点击事件
+    [btn addTarget:self action:@selector(btnClick:) forControlEvents:UIControlEventTouchUpInside];
+    [self.view addSubview:btn];
     
     //UIImage
 //    UIImageView *imageView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"image.png"]];
@@ -78,43 +78,52 @@
 //    imageView.contentMode = UIViewContentModeScaleAspectFit; //自适应，图片内容属性
 //    [self.view addSubview:imageView];
     
-    int columns = 3;
-    CGFloat gapX = 40;
-    CGFloat gapY = 60;
-    
-    CGFloat w = (ScreenWidth - (columns + 1) * gapX) / 3; //按钮的宽度计算
-    CGFloat h = w;
-    
-    //例子项目
-    for (int i = 0; i< 12; i++) {
-        
-        CGFloat x = (i % columns * (gapX + w)) + gapX;
-        CGFloat y = (i / columns * (gapY + h)) + gapY;
-    
-        //添加图片
-        UIButton *btn = [[UIButton alloc] init];
-        btn.backgroundColor = [UIColor blueColor];
-        btn.frame = CGRectMake(x, y, w, h);
-        [self.view addSubview:btn];
-        
-        //添加文字
-        UILabel *label = [[UILabel alloc] init];
-        label.backgroundColor = [UIColor redColor];
-        //CGRectGetMaxY是常用技巧，表示“某视图底边的 y 坐标”，用来让下一个视图紧贴上一个视图的底部
-        label.frame = CGRectMake(btn.frame.origin.x, CGRectGetMaxY(btn.frame), btn.frame.size.width, 20);
-        [self.view addSubview:label];
-        
-        //添加按钮
-        UIButton *btn2 = [[UIButton alloc] init];
-        btn2.backgroundColor = [UIColor yellowColor];
-        btn2.frame = CGRectMake(btn.frame.origin.x, CGRectGetMaxY(label.frame), label.frame.size.width, 20);
-        [self.view addSubview:btn2];
-    }
+//    int columns = 3;
+//    CGFloat gapX = 40;
+//    CGFloat gapY = 60;
+//    
+//    CGFloat w = (ScreenWidth - (columns + 1) * gapX) / 3; //按钮的宽度计算
+//    CGFloat h = w;
+//    
+//    //例子项目
+//    for (int i = 0; i< 12; i++) {
+//        
+//        CGFloat x = (i % columns * (gapX + w)) + gapX;
+//        CGFloat y = (i / columns * (gapY + h)) + gapY;
+//    
+//        //添加图片
+//        UIButton *btn = [[UIButton alloc] init];
+//        btn.backgroundColor = [UIColor blueColor];
+//        btn.frame = CGRectMake(x, y, w, h);
+//        [self.view addSubview:btn];
+//        
+//        //添加文字
+//        UILabel *label = [[UILabel alloc] init];
+//        label.backgroundColor = [UIColor redColor];
+//        //CGRectGetMaxY是常用技巧，表示“某视图底边的 y 坐标”，用来让下一个视图紧贴上一个视图的底部
+//        label.frame = CGRectMake(btn.frame.origin.x, CGRectGetMaxY(btn.frame), btn.frame.size.width, 20);
+//        [self.view addSubview:label];
+//        
+//        //添加按钮
+//        UIButton *btn2 = [[UIButton alloc] init];
+//        btn2.backgroundColor = [UIColor yellowColor];
+//        btn2.frame = CGRectMake(btn.frame.origin.x, CGRectGetMaxY(label.frame), label.frame.size.width, 20);
+//        [self.view addSubview:btn2];
+//    }
 }
 
 //按钮绑定事件
 -(void)btnClick:(UIButton *) btn {
     NSLog(@"点击了按钮");
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"登陆" message:@"正在登陆" preferredStyle:UIAlertControllerStyleActionSheet];
+    [alert addAction: [UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+        NSLog(@"我已经登陆");
+    }]];
+     [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler: ^(UIAlertAction * _Nonnull action){
+        NSLog(@"取消登陆");
+    }]];
+    //视图的跳转
+    [self presentViewController:alert animated:true completion:nil];
 }
 
 //视图的跳转 模态视图，导航控制器-->
