@@ -31,6 +31,29 @@
 #define ScreenWidth [UIScreen mainScreen].bounds.size.width
 #define ScreenHeight [UIScreen mainScreen].bounds.size.height
 
+/**
+ 布局建议
+ 使用CGRectMake(x,y,width,height)设置位置尺寸
+ 对于居中元素，view.center = self.view.center
+ 使用 [UIScreen mainScreen].bounds 获取屏幕尺寸
+ */
+
+//1 初始化，代码创建是调用
+//-(instancetype) initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil {
+//    self = [super initWithNibName:<#nibNameOrNil#> bundle:<#nibBundleOrNil#>];
+//    if (self) {
+//        //初始化配置，数据
+//    }
+//    return self;
+//}
+
+//2:加载视图，视图首次创建，懒加载，如果重写，不能为空
+//-(void) loadView {
+//    
+//}
+
+
+//3: 视图加载完成，初始化布局，控件
 - (void)viewDidLoad {
     [super viewDidLoad];
     // Do any additional setup after loading the view.
@@ -119,45 +142,39 @@
     [alert addAction: [UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
         NSLog(@"我已经登陆");
     }]];
-     [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler: ^(UIAlertAction * _Nonnull action){ 
+     [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler: ^(UIAlertAction * _Nonnull action){
         NSLog(@"取消登陆");
     }]];
     //视图的跳转
     [self presentViewController:alert animated:true completion:nil];
+    //核心初始化逻辑，（仅执行1次）
 }
 
 //视图的跳转 模态视图，导航控制器-->
 
-//视图的生命周期
+//4,视图即将显示，每次显示时调用，如跳转返回
 -(void) viewWillAppear:(BOOL)animated
 {
     NSLog(@"视图即将出现的时候");
+    //更新界面数据，刷新布局
 }
 
+//5，视图已经显示（可执行动画，网络请求）
 -(void)viewDidAppear:(BOOL)animated
 {
     NSLog(@"视图出现的时候");
 }
 
+//6,视图即将隐藏
 -(void) viewWillDisappear:(BOOL)animated
 {
     NSLog(@"视图将要消失的时候");
+    //暂停动画，移除监听
 }
 
+//7，视图已经隐藏
 -(void) viewDidDisappear:(BOOL)animated
 {
     NSLog(@"视图已经消失的时候");
 }
-
--(void) viewWillLayoutSubviews
-{
-    NSLog(@"视图将要载入子视图的时候");
-}
-
--(void) viewDidLayoutSubviews
-{
-    NSLog(@"视图将要消失的时候");
-}
-
-
 @end
