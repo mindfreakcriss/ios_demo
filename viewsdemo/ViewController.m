@@ -47,18 +47,32 @@
 //    [self.view addSubview:myView];
     
     //显示label
-    UILabel *label = [ [UILabel alloc] initWithFrame:CGRectMake(200, 100, 150, 50)];
-    label.backgroundColor = [UIColor yellowColor];
-    label.text = @"我是字符串";
-    label.textAlignment = NSTextAlignmentCenter; //对齐方式，可以跳过去看具体的值
-    label.textColor = [UIColor purpleColor];
-    label.font = [UIFont systemFontOfSize:14];
-    [self.view addSubview:label];
+//    UILabel *label = [ [UILabel alloc] initWithFrame:CGRectMake(200, 100, 150, 50)]; //位置设置
+//    label.backgroundColor = [UIColor yellowColor];
+//    label.text = @"我是字符串";
+//    label.textAlignment = NSTextAlignmentCenter; //对齐方式，可以跳过去看具体的值
+//    label.textColor = [UIColor purpleColor];
+//    label.font = [UIFont systemFontOfSize:14];
+//    [self.view addSubview:label];
     
     //UILabel文字计算高度
 //    NSString *str = @"这是一句话可以很长。。。。。。";
 //    CGSize strSize = [str boundingRectWithSize:CGSizeMake(ScreenWidth, 500) options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:[UIFont systemFontOfSize:14]} context:nil].size;
     
+    //UIbutton
+    UIButton *btn = [ [UIButton alloc] initWithFrame:CGRectMake(100, 100, 60, 60)];
+    btn.backgroundColor = [UIColor greenColor];
+    [btn setTitle:@"登陆" forState:UIControlStateNormal];
+    [btn setTitle:@"已点击" forState:UIControlStateHighlighted];
+    //添加点击事件
+    [btn addTarget:self action:@selector(btnClick:) forControlEvents:UIControlEventTouchUpInside];
+    [self.view addSubview:btn];
+    
+}
+
+
+-(void)btnClick:(UIButton *) btn {
+    NSLog(@"点击了按钮");
 }
 
 //视图的跳转 模态视图，导航控制器-->
