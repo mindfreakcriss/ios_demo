@@ -7,6 +7,9 @@
 
 #import "SceneDelegate.h"
 
+//导入控制器类
+#import "ViewController.h"
+
 @interface SceneDelegate ()
 
 @end
@@ -18,6 +21,20 @@
 
 - (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)connectionOptions {
     //场景即将连接（创建窗口界面）时调用，相当于场景的"初始化"
+    
+    //创建window，必须绑定到当前的windowScene，否则不会被渲染（黑屏）
+    UIWindowScene *windowScene = (UIWindowScene *)scene;
+    self.window = [[UIWindow alloc] initWithWindowScene:windowScene];
+    //设置背景颜色
+    self.window.backgroundColor = [UIColor yellowColor];
+
+    //设置根视图控制器
+    ViewController *vc = [[ViewController alloc] init];
+    self.window.rootViewController = vc;
+
+    //最后再将window设置可见并且成为主窗口
+    [self.window makeKeyAndVisible];
+    
     NSLog(@"场景即将连接");
 }
 
