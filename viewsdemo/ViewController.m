@@ -28,6 +28,9 @@
 
 @implementation ViewController
 
+#define ScreenWidth [UIScreen mainScreen].bounds.size.width
+#define ScreenHeight [UIScreen mainScreen].bounds.size.height
+
 - (void)viewDidLoad {
     [super viewDidLoad];
     // Do any additional setup after loading the view.
@@ -69,15 +72,47 @@
 //    [self.view addSubview:btn];
     
     //UIImage
-    UIImageView *imageView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"image.png"]];
-    imageView.frame = CGRectMake(50, 50, 150, 100); //这样会失真
-    imageView.backgroundColor = [UIColor yellowColor];
-    imageView.contentMode = UIViewContentModeScaleAspectFit; //自适应，图片内容属性
-    [self.view addSubview:imageView];
+//    UIImageView *imageView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"image.png"]];
+//    imageView.frame = CGRectMake(50, 50, 150, 100); //这样会失真
+//    imageView.backgroundColor = [UIColor yellowColor];
+//    imageView.contentMode = UIViewContentModeScaleAspectFit; //自适应，图片内容属性
+//    [self.view addSubview:imageView];
     
+    int columns = 3;
+    CGFloat gapX = 40;
+    CGFloat gapY = 60;
+    
+    CGFloat w = (ScreenWidth - (columns + 1) * gapX) / 3; //按钮的宽度计算
+    CGFloat h = w;
+    
+    //例子项目
+    for (int i = 0; i< 12; i++) {
+        
+        CGFloat x = (i % columns * (gapX + w)) + gapX;
+        CGFloat y = (i / columns * (gapY + h)) + gapY;
+    
+        //添加图片
+        UIButton *btn = [[UIButton alloc] init];
+        btn.backgroundColor = [UIColor blueColor];
+        btn.frame = CGRectMake(x, y, w, h);
+        [self.view addSubview:btn];
+        
+        //添加文字
+        UILabel *label = [[UILabel alloc] init];
+        label.backgroundColor = [UIColor redColor];
+        //CGRectGetMaxY是常用技巧，表示“某视图底边的 y 坐标”，用来让下一个视图紧贴上一个视图的底部
+        label.frame = CGRectMake(btn.frame.origin.x, CGRectGetMaxY(btn.frame), btn.frame.size.width, 20);
+        [self.view addSubview:label];
+        
+        //添加按钮
+        UIButton *btn2 = [[UIButton alloc] init];
+        btn2.backgroundColor = [UIColor yellowColor];
+        btn2.frame = CGRectMake(btn.frame.origin.x, CGRectGetMaxY(label.frame), label.frame.size.width, 20);
+        [self.view addSubview:btn2];
+    }
 }
 
-
+//按钮绑定事件
 -(void)btnClick:(UIButton *) btn {
     NSLog(@"点击了按钮");
 }
