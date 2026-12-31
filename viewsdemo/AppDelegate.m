@@ -13,7 +13,7 @@
 
 @implementation AppDelegate
 
-//应用程序声明周期开始=====
+//应用程序声明周期开始=====目前只管程序。UI的内容不再负责
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // Override point for customization after application launch.
